@@ -1,0 +1,1 @@
+- [Foundation content integrity](foundation-content-integrity.md) — Keep impact claims qualitative until verified figures, stories, social links, and payment details are supplied.

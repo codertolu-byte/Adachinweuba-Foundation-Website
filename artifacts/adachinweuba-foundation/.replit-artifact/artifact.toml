@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Adachinweuba Foundation"
+description = "A premium nonprofit website for Adachinweuba Foundation, helping feed children by empowering their mothers across Nigeria through compassionate, sustainable community programs."
+version = "1.0.0"
+id = "artifacts/adachinweuba-foundation"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21937
+
+[services.development]
+run = "pnpm --filter @workspace/adachinweuba-foundation run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/adachinweuba-foundation", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/adachinweuba-foundation/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21937"
+BASE_PATH = "/"
